@@ -1,8 +1,11 @@
-// import '../src/styles.css';
-// import type { Preview } from '@storybook/angular';
-//
-// const preview: Preview = {
-//   decorators: [],
-// };
-//
-// export default preview;
+import { withThemeByClassName } from '@storybook/addon-themes';
+
+export const decorators = [
+    withThemeByClassName({
+        themes: {
+            light: 'light',
+            dark: 'dark',
+        },
+        defaultTheme: 'light',
+    }),
+];

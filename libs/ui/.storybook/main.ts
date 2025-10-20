@@ -4,14 +4,8 @@ const config: StorybookConfig = {
     stories: ['../src/lib/**/*.stories.@(js|jsx|ts|tsx|mdx)'],
     addons: [
         '@storybook/addon-essentials',
-        {
-            name: '@storybook/addon-styling-webpack',
-            options: {
-                postCss: {
-                    implementation: require.resolve('postcss'),
-                },
-            },
-        },
+        '@storybook/addon-styling-webpack',
+        '@storybook/addon-themes',
     ],
     framework: {
         name: '@storybook/angular',

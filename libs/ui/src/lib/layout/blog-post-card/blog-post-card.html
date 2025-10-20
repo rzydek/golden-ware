@@ -1,0 +1,23 @@
+<lib-card>
+  <img [src]="post().imageUrl" alt="" class="rounded-lg mb-4 w-full h-48 object-cover">
+  <div class="flex justify-between items-center mb-2">
+    <gw-badge>{{ post().category }}</gw-badge>
+    <div class="flex items-center gap-4 text-sm text-brand-text-muted">
+      <span class="flex items-center gap-1"><lib-icon name="heart" class="w-4 h-4"></lib-icon>
+        {{ post().likes }}</span>
+      <span class="flex items-center gap-1"><lib-icon name="comment" class="w-4 h-4"></lib-icon>
+        {{ post().comments }}</span>
+    </div>
+  </div>
+  <h3 class="text-xl font-bold text-brand-text-light mb-3">{{ post().title }}</h3>
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <gw-avatar [src]="post().author.avatarUrl" size="sm"></gw-avatar>
+      <span class="text-sm font-medium">{{ post().author.name }}</span>
+    </div>
+    <gw-button variant="link">
+      Read More
+      <lib-icon name="arrowRight" class="w-4 h-4 ml-1"></lib-icon>
+    </gw-button>
+  </div>
+</lib-card>

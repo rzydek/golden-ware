@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 type ButtonVariant = 'primary' | 'secondary' | 'link';
 
 @Component({
-    selector: 'lib-button',
+    selector: 'gw-button',
     standalone: true,
     imports: [CommonModule],
     templateUrl: './button.html',
@@ -25,15 +25,22 @@ export class ButtonComponent {
             'transition-colors',
             'focus:outline-none',
             'focus:ring-2',
-            'focus:ring-brand-accent',
+            'focus:ring-accent',
             'focus:ring-offset-2',
-            'focus:ring-offset-brand-dark',
+            'focus:ring-offset-background',
         ];
 
         const variantClasses = {
-            primary: ['bg-brand-accent', 'text-brand-dark', 'hover:bg-amber-300'],
-            secondary: ['bg-brand-surface', 'text-brand-text-light', 'hover:bg-gray-700'],
-            link: ['text-brand-accent', 'hover:text-amber-300', 'p-0'],
+            primary: ['bg-accent', 'text-accent-foreground', 'hover:bg-accent/90'],
+            secondary: [
+                'bg-surface',
+                'text-foreground',
+                'hover:bg-white/10 dark:hover:bg-black/10',
+                'ring-1',
+                'ring-inset',
+                'ring-border',
+            ],
+            link: ['text-accent', 'hover:text-accent/90', 'p-0'],
         };
 
         const disabledClasses = this.disabled() ? ['opacity-50', 'cursor-not-allowed'] : [];

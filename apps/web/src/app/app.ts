@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { NxWelcome } from './nx-welcome';
+import { ThemeService } from './services/theme.service';
 
 @Component({
     imports: [NxWelcome, RouterModule],
@@ -9,5 +10,6 @@ import { NxWelcome } from './nx-welcome';
     styleUrl: './app.scss',
 })
 export class App {
+    private themeService = inject(ThemeService);
     protected title = 'web';
 }

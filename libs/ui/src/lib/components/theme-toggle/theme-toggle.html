@@ -1,0 +1,7 @@
+<gw-button variant="secondary" (click)="toggleTheme()">
+  @if (selectedTheme() === 'light') {
+    <lib-icon name="moon" class="h-5 w-5"></lib-icon>
+  } @else {
+    <lib-icon name="sun" class="h-5 w-5"></lib-icon>
+  }
+</gw-button>

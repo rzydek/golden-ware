@@ -1,0 +1,67 @@
+@if (label()) {
+  <label [for]="id" class="block text-sm font-medium leading-6 text-foreground mb-1">
+    {{ label() }}
+  </label>
+}
+
+<!-- Trigger Button -->
+<button
+  type="button"
+  [id]="id"
+  [disabled]="disabled()"
+  (click)="toggleDropdown()"
+  cdkOverlayOrigin #trigger="cdkOverlayOrigin"
+  aria-haspopup="listbox"
+  [attr.aria-expanded]="isOpen()"
+  class="
+    relative block w-full cursor-pointer rounded-md bg-surface text-foreground
+    shadow-sm ring-1 ring-inset ring-border text-left px-3 py-2
+    focus:outline-none focus:border-accent focus:ring-2 focus:ring-inset focus:ring-accent
+    sm:text-sm sm:leading-6
+  "
+  [class.cursor-not-allowed]="disabled()"
+  [class.opacity-50]="disabled()"
+>
+  <span class="block truncate">{{ displayValue() }}</span>
+  <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+    <svg class="h-5 w-5 text-muted-foreground" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a.75.75 0 01.55.24l3.25 3.5a.75.75 0 11-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 01-1.1-1.02l3.25-3.5A.75.75 0 0110 3zm-3.76 9.24a.75.75 0 011.06.04l2.7 2.92 2.7-2.92a.75.75 0 011.12 1.004l-3.25 3.5a.75.75 0 01-1.12 0l-3.25-3.5a.75.75 0 01.04-1.06z" clip-rule="evenodd" /></svg>
+  </span>
+</button>
+
+<!-- Dropdown Panel -->
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen()"
+  (backdropClick)="closeDropdown()"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayOffsetY]="4"
+>
+  <div
+    class="w-full origin-top-right rounded-md bg-surface shadow-lg ring-1 ring-border focus:outline-none z-10 overflow-hidden"
+    role="listbox"
+    [style.width.px]="trigger.elementRef.nativeElement.offsetWidth"
+    cdkTrapFocus [cdkTrapFocusAutoCapture]="true"
+  >
+    <div>
+      @for (option of options(); track option.value; let isFirst = $first; let isLast = $last) {
+        <div
+          (click)="selectOption(option)"
+          class="text-foreground cursor-pointer select-none relative py-2 pl-3 pr-9 hover:bg-accent hover:text-accent-foreground"
+          role="option"
+          [attr.aria-selected]="option.value === value()"
+          [class.rounded-t-md]="isFirst"
+          [class.rounded-b-md]="isLast"
+        >
+          <span class="block truncate" [class.font-semibold]="option.value === value()">{{ option.label }}</span>
+          @if (option.value === value()) {
+            <span class="absolute inset-y-0 right-0 flex items-center pr-4 text-accent">
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.052-.143z" clip-rule="evenodd" /></svg>
+            </span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ng-template>

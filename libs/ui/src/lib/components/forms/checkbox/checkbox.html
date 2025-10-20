@@ -1,0 +1,29 @@
+<label
+  class="inline-flex items-center gap-3"
+  [class.cursor-pointer]="!disabled()"
+  [class.cursor-not-allowed]="disabled()"
+  [class.opacity-50]="disabled()"
+>
+  <input
+    type="checkbox"
+    class="sr-only"
+    [id]="id"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    (change)="toggleValue()"
+  >
+
+  <div
+    (click)="toggleValue()"
+    class="h-5 w-5 flex-shrink-0 rounded-md flex items-center justify-center border-2 transition-colors"
+    [class.bg-accent]="checked()"
+    [class.border-accent]="checked()"
+    [class.border-muted-foreground]="!checked()"
+  >
+    @if (checked()) {
+      <svg class="h-3.5 w-3.5 text-accent-foreground" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+    }
+  </div>
+
+  <span class="text-foreground select-none">{{ label() }}</span>
+</label>

@@ -1,12 +1,12 @@
 import nx from '@nx/eslint-plugin';
-import eslintConfigPrettier from 'eslint-config-prettier';
+import eslintConfigPrettier from 'eslint-config-prettier/flat';
 
 export default [
     ...nx.configs['flat/base'],
     ...nx.configs['flat/typescript'],
     ...nx.configs['flat/javascript'],
     {
-        ignores: ['**/dist'],
+        ignores: ['**/dist', '**/.angular', '**/node_modules', '**/out', '**/build', '**/dist'],
     },
     {
         files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
@@ -29,6 +29,6 @@ export default [
     {
         files: ['**/*.ts', '**/*.tsx', '**/*.cts', '**/*.mts', '**/*.js', '**/*.jsx', '**/*.cjs', '**/*.mjs'],
         rules: {},
-        ...eslintConfigPrettier,
     },
+    eslintConfigPrettier,
 ];

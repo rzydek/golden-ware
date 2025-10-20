@@ -1,0 +1,35 @@
+<header class="bg-background/80 dark:bg-surface/80 backdrop-blur-sm sticky top-0 z-50 border-b border-border">
+  <div class="container mx-auto flex justify-between items-center p-4 text-foreground">
+
+    <a href="/" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+      @if (logoSrc()) {
+        <img [src]="logoSrc()" [alt]="appName() + ' Logo'" class="h-8 w-8 rounded-md">
+      } @else {
+        <div class="h-8 w-8 bg-accent rounded-md flex items-center justify-center">
+          <lib-icon name="arrowRight" class="h-5 w-5 text-accent-foreground"></lib-icon>
+        </div>
+      }
+      <span class="text-xl font-bold">{{ appName() }}</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-6">
+      @for (link of navLinks(); track link.label) {
+        <a [href]="link.href" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="hidden md:flex items-center gap-4">
+      <gw-button variant="primary">{{ contactButtonText() }}</gw-button>
+      <!-- <lib-theme-toggle></lib-theme-toggle> -->
+    </div>
+
+    <div class="md:hidden">
+      <gw-button variant="secondary">
+        <lib-icon name="menu" class="h-5 w-5"></lib-icon>
+      </gw-button>
+    </div>
+
+  </div>
+</header>

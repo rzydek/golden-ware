@@ -22,7 +22,7 @@ const meta: Meta<ButtonComponent & { content: string }> = {
 
     render: (args) => ({
         props: args,
-        template: `<lib-button [variant]="variant" [disabled]="disabled">{{ content }}</lib-button>`,
+        template: `<gw-button [variant]="variant" [disabled]="disabled">{{ content }}</gw-button>`,
     }),
 };
 export default meta;
@@ -38,7 +38,7 @@ export const Primary: Story = {
     parameters: {
         docs: {
             source: {
-                code: `<lib-button variant="primary">Primary Button</lib-button>`,
+                code: `<gw-button variant="primary">Primary Button</gw-button>`,
             },
         },
     },
@@ -53,7 +53,7 @@ export const Secondary: Story = {
     parameters: {
         docs: {
             source: {
-                code: `<lib-button variant="secondary">Secondary Button</lib-button>`,
+                code: `<gw-button variant="secondary">Secondary Button</gw-button>`,
             },
         },
     },
@@ -68,7 +68,7 @@ export const Link: Story = {
     parameters: {
         docs: {
             source: {
-                code: `<lib-button variant="link">Link Button</lib-button>`,
+                code: `<gw-button variant="link">Link Button</gw-button>`,
             },
         },
     },
@@ -84,7 +84,7 @@ export const Disabled: Story = {
     parameters: {
         docs: {
             source: {
-                code: `<lib-button variant="primary" disabled>Disabled Button</lib-button>`,
+                code: `<gw-button variant="primary" disabled>Disabled Button</gw-button>`,
             },
         },
     },

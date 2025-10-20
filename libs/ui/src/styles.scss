@@ -2,6 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    @apply bg-brand-dark text-brand-text-light;
+@layer base {
+  /*
+    We define our semantic colors here using your new palette.
+    We convert hex to HSL space/lightness values for Tailwind's `hsl(var(...))` syntax.
+  */
+
+  /* Light Theme (Default) */
+  :root {
+    --background: 0 0% 99%;         /* #FCFCFD from grey-shade-99 */
+    --foreground: 240 10% 3.9%;     /* A standard near-black for text */
+    --surface: 0 0% 100%;           /* Pure white for cards */
+    --surface-foreground: 240 10% 3.9%;
+    --accent: 48 100% 55%;          /* #FFD11A from yellow-shade-55 */
+    --accent-foreground: 0 0% 8%;   /* #141414 from dark-shade-08 */
+    --muted: 0 0% 96.1%;            /* #F1F1F3 from grey-shade-95 */
+    --muted-foreground: 240 3.8% 46.1%; /* #7E7E81 from grey-shade-50 */
+    --border: 0 0% 90%;             /* #E4E4E7 from grey-shade-90 */
+  }
+
+  /* Dark Theme (Your Provided Palette) */
+  .dark {
+    --background: 0 0% 7%;          /* #121212 from brand-dark */
+    --foreground: 0 0% 89.4%;       /* #E4E4E7 from grey-shade-90 */
+    --surface: 0 0% 11%;            /* #1E1E1E from brand-surface */
+    --surface-foreground: 0 0% 89.4%;
+    --accent: 48 100% 55%;          /* #FFD11A from brand-accent */
+    --accent-foreground: 0 0% 8%;   /* #141414 from dark-shade-08 */
+    --muted: 0 0% 11%;
+    --muted-foreground: 0 0% 60%;   /* #98989A from grey-shade-60 */
+    --border: 0 0% 20%;             /* #333333 from dark-shade-20 */
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
 }
