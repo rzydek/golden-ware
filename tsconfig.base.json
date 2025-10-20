@@ -1,0 +1,29 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@golden-ware/ai-tools": ["libs/ai-tools/src/index.ts"],
+      "@golden-ware/analytics": ["libs/analytics/src/index.ts"],
+      "@golden-ware/data-access": ["libs/data-access/src/index.ts"],
+      "@golden-ware/feature-blog": ["libs/feature-blog/src/index.ts"],
+      "@golden-ware/feature-projects": ["libs/feature-projects/src/index.ts"],
+      "@golden-ware/models": ["libs/models/src/index.ts"],
+      "@golden-ware/ui": ["libs/ui/src/index.ts"],
+      "@golden-ware/utils": ["libs/utils/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}
