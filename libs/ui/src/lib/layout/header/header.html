@@ -6,7 +6,7 @@
         <img [src]="logoSrc()" [alt]="appName() + ' Logo'" class="h-8 w-8 rounded-md">
       } @else {
         <div class="h-8 w-8 bg-accent rounded-md flex items-center justify-center">
-          <lib-icon name="arrowRight" class="h-5 w-5 text-accent-foreground"></lib-icon>
+          <gw-icon name="arrowRight" class="h-5 w-5 text-accent-foreground"></gw-icon>
         </div>
       }
       <span class="text-xl font-bold">{{ appName() }}</span>
@@ -27,7 +27,7 @@
 
     <div class="md:hidden">
       <gw-button variant="secondary">
-        <lib-icon name="menu" class="h-5 w-5"></lib-icon>
+        <gw-icon name="menu" class="h-5 w-5"></gw-icon>
       </gw-button>
     </div>
 

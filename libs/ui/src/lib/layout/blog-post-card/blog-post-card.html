@@ -3,9 +3,9 @@
   <div class="flex justify-between items-center mb-2">
     <gw-badge>{{ post().category }}</gw-badge>
     <div class="flex items-center gap-4 text-sm text-brand-text-muted">
-      <span class="flex items-center gap-1"><lib-icon name="heart" class="w-4 h-4"></lib-icon>
+      <span class="flex items-center gap-1"><gw-icon name="heart" class="w-4 h-4"></gw-icon>
         {{ post().likes }}</span>
-      <span class="flex items-center gap-1"><lib-icon name="comment" class="w-4 h-4"></lib-icon>
+      <span class="flex items-center gap-1"><gw-icon name="comment" class="w-4 h-4"></gw-icon>
         {{ post().comments }}</span>
     </div>
   </div>
@@ -17,7 +17,7 @@
     </div>
     <gw-button variant="link">
       Read More
-      <lib-icon name="arrowRight" class="w-4 h-4 ml-1"></lib-icon>
+      <gw-icon name="arrowRight" class="w-4 h-4 ml-1"></gw-icon>
     </gw-button>
   </div>
 </lib-card>

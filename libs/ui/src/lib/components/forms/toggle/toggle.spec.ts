@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ThemeToggle } from './theme-toggle';
+import { Toggle } from './toggle';
 
-describe('ThemeToggle', () => {
-    let component: ThemeToggle;
-    let fixture: ComponentFixture<ThemeToggle>;
+describe('Toggle', () => {
+    let component: Toggle;
+    let fixture: ComponentFixture<Toggle>;
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [ThemeToggle],
+            imports: [Toggle],
         }).compileComponents();
 
-        fixture = TestBed.createComponent(ThemeToggle);
+        fixture = TestBed.createComponent(Toggle);
         component = fixture.componentInstance;
         fixture.detectChanges();
     });
