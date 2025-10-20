@@ -1,3 +1,3 @@
 export function aiTools(): string {
-  return 'ai-tools';
+    return 'ai-tools';
 }

@@ -1,0 +1,22 @@
+<header class="bg-brand-surface/80 backdrop-blur-sm sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center p-4 text-brand-text-light">
+        <div class="flex items-center gap-3">
+            <img
+                src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png"
+                alt="FutureTech Logo"
+                class="h-8 w-8"
+            />
+            <span class="text-xl font-bold">FutureTech</span>
+        </div>
+        <nav class="hidden md:flex items-center gap-6">
+            @for (link of navLinks; track link.label) {
+            <a [href]="link.href" class="hover:text-brand-accent transition-colors">{{ link.label }}</a>
+            }
+        </nav>
+        <button
+            class="bg-brand-accent text-brand-dark px-5 py-2 rounded-md font-semibold hover:bg-amber-300 transition-colors"
+        >
+            Contact Us
+        </button>
+    </div>
+</header>

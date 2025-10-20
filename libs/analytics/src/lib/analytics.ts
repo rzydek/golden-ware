@@ -1,3 +1,3 @@
 export function analytics(): string {
-  return 'analytics';
+    return 'analytics';
 }
