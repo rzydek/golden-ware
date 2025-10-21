@@ -1,10 +1,6 @@
 import { Component, input } from '@angular/core';
-// Import necessary components
+import { AvatarComponent, BadgeComponent, ButtonComponent, IconComponent } from '../../components';
 import { CardComponent } from '../card/card';
-import { AvatarComponent } from '../../components/avatar/avatar';
-import { BadgeComponent } from '../../components/badge/badge';
-import { ButtonComponent } from '../../components/button/button';
-import { IconComponent } from '../../components/icon/icon';
 
 export interface BlogPost {
     imageUrl: string;
@@ -18,7 +14,7 @@ export interface BlogPost {
 @Component({
     selector: 'gw-blog-post-card',
     standalone: true,
-    imports: [CardComponent, AvatarComponent, BadgeComponent, ButtonComponent, IconComponent],
+    imports: [AvatarComponent, BadgeComponent, ButtonComponent, IconComponent, CardComponent],
     templateUrl: './blog-post-card.html',
 })
 export class BlogPostCardComponent {

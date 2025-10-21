@@ -1,15 +1,14 @@
-import { Component, inject } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { ThemeService } from './services/theme.service';
+import { HeaderComponent } from '@golden-ware/ui';
 
 @Component({
-    imports: [NxWelcome, RouterModule],
     selector: 'app-root',
+    imports: [RouterOutlet, HeaderComponent],
     templateUrl: './app.html',
     styleUrl: './app.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-    private themeService = inject(ThemeService);
-    protected title = 'web';
 }

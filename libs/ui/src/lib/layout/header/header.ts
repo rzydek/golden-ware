@@ -10,7 +10,7 @@ export interface NavLink {
 }
 
 @Component({
-    selector: 'lib-header',
+    selector: 'gw-header',
     standalone: true,
     imports: [CommonModule, ButtonComponent, IconComponent],
     templateUrl: './header.html',
@@ -18,14 +18,13 @@ export interface NavLink {
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent {
-    public appName = input<string>('FutureTech');
+    public appName = input<string>('GoldenWare');
     public logoSrc = input<string | undefined>(undefined);
     public contactButtonText = input<string>('Contact Us');
 
     public navLinks = input<NavLink[]>([
         { label: 'Home', href: '#' },
-        { label: 'News', href: '#' },
-        { label: 'Podcasts', href: '#' },
-        { label: 'Resources', href: '#' },
+        { label: 'Posts', href: '#' },
+        { label: 'Contact', href: '#' },
     ]);
 }

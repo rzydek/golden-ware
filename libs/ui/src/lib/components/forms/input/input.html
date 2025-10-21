@@ -1,11 +1,11 @@
 @if (label()) {
-  <label [for]="id" class="block text-sm font-medium leading-6 text-foreground mb-1">
+  <label [for]="id()" class="block text-sm font-medium leading-6 text-foreground mb-1">
     {{ label() }}
   </label>
 }
 
 <input
-  [id]="id"
+  [id]="id()"
   [type]="type()"
   [value]="value()"
   [placeholder]="placeholder()"

@@ -32,7 +32,7 @@ export const Default: Story = {
     parameters: {
         docs: {
             source: {
-                code: `<lib-header></lib-header>`,
+                code: `<gw-header></gw-header>`,
             },
         },
     },
@@ -53,14 +53,14 @@ export const Minimal: Story = {
         docs: {
             source: {
                 code: `
-                    <lib-header
+                    <gw-header
                         appName="My Blog"
                         contactButtonText="Get In Touch"
                         [navLinks]="[
                           { label: 'About', href: '/about' },
                           { label: 'Projects', href: '/projects' }
                         ]"
-                    ></lib-header>
+                    ></gw-header>
                 `,
             },
         },

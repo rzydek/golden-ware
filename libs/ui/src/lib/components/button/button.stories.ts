@@ -9,7 +9,7 @@ const meta: Meta<ButtonComponent & { content: string }> = {
     argTypes: {
         variant: {
             control: 'select',
-            options: ['primary', 'secondary', 'link'],
+            options: ['primary', 'secondary', 'link', 'icon'],
         },
         disabled: {
             control: 'boolean',
@@ -69,6 +69,21 @@ export const Link: Story = {
         docs: {
             source: {
                 code: `<gw-button variant="link">Link Button</gw-button>`,
+            },
+        },
+    },
+};
+
+export const Icon: Story = {
+    args: {
+        variant: 'icon',
+        disabled: false,
+        content: '<gw-icon name="star"></gw-icon>',
+    },
+    parameters: {
+        docs: {
+            source: {
+                code: `<gw-button variant="icon">Icon Button</gw-button>`,
             },
         },
     },

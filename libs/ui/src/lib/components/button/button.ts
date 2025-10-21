@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, computed, input, booleanAttribute } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-type ButtonVariant = 'primary' | 'secondary' | 'link';
+type ButtonVariant = 'primary' | 'secondary' | 'link' | 'icon';
 
 @Component({
     selector: 'gw-button',
@@ -41,11 +41,25 @@ export class ButtonComponent {
                 'ring-border',
             ],
             link: ['text-accent', 'hover:text-accent/90', 'p-0'],
+            icon: [
+                'rounded-full',
+                'bg-surface',
+                'text-muted-foreground',
+                'hover:bg-accent hover:text-accent-foreground',
+                'ring-1',
+                'ring-inset',
+                'ring-border',
+            ],
         };
 
         const disabledClasses = this.disabled() ? ['opacity-50', 'cursor-not-allowed'] : [];
 
-        const padding = this.variant() !== 'link' ? ['px-5', 'py-2'] : [];
+        const padding = {
+            primary: ['px-5', 'py-2'],
+            secondary: ['px-5', 'py-2'],
+            link: [],
+            icon: ['p-3'],
+        }[this.variant()];
 
         return [...baseClasses, ...variantClasses[this.variant()], ...padding, ...disabledClasses];
     });

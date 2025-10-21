@@ -1,13 +1,12 @@
 @if (label()) {
-  <label [for]="id" class="block text-sm font-medium leading-6 text-foreground mb-1">
+  <label [for]="id()" class="block text-sm font-medium leading-6 text-foreground mb-1">
     {{ label() }}
   </label>
 }
 
-<!-- Trigger Button -->
 <button
   type="button"
-  [id]="id"
+  [id]="id()"
   [disabled]="disabled()"
   (click)="toggleDropdown()"
   cdkOverlayOrigin #trigger="cdkOverlayOrigin"
@@ -28,7 +27,6 @@
   </span>
 </button>
 
-<!-- Dropdown Panel -->
 <ng-template
   cdkConnectedOverlay
   [cdkConnectedOverlayOrigin]="trigger"

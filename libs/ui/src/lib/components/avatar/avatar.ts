@@ -1,10 +1,10 @@
-import { Component, ChangeDetectionStrategy, input, computed, InputSignal } from '@angular/core';
-import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input, InputSignal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'gw-avatar',
     standalone: true,
-    imports: [CommonModule, NgOptimizedImage],
+    imports: [CommonModule],
     templateUrl: './avatar.html',
     styleUrl: './avatar.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
