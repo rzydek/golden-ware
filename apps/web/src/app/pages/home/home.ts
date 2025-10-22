@@ -12,4 +12,4 @@ import { IconComponent } from '@golden-ware/ui';
     styleUrl: './home.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Home {}
+export class HomeComponent {}
