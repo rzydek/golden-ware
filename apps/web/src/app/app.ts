@@ -11,4 +11,10 @@ import { HeaderComponent } from '@golden-ware/ui';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
+    private themeService = inject(ThemeService);
+    public currentTheme = this.themeService.theme;
+
+    public onThemeChanged(): void {
+        this.themeService.toggleTheme();
+    }
 }

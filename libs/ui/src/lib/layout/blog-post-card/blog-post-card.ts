@@ -1,22 +1,18 @@
-import { Component, input } from '@angular/core';
-import { AvatarComponent, BadgeComponent, ButtonComponent, IconComponent } from '../../components';
-import { CardComponent } from '../card/card';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { BlogPostSummary } from '@golden-ware/models';
 
-export interface BlogPost {
-    imageUrl: string;
-    category: string;
-    title: string;
-    author: { name: string; avatarUrl: string };
-    likes: number;
-    comments: number;
-}
+import { AvatarComponent, BadgeComponent } from '../../components';
 
 @Component({
     selector: 'gw-blog-post-card',
-    standalone: true,
-    imports: [AvatarComponent, BadgeComponent, ButtonComponent, IconComponent, CardComponent],
+    imports: [CommonModule, RouterLink, BadgeComponent, AvatarComponent],
     templateUrl: './blog-post-card.html',
+    styleUrl: './blog-post-card.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BlogPostCardComponent {
-    public post = input.required<BlogPost>();
+    public post = input.required<BlogPostSummary>();
+    public surfaceLevel = input<'default' | 'raised'>('default');
 }

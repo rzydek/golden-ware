@@ -1,0 +1,31 @@
+<section class="relative py-20 sm:py-24">
+    <div class="absolute inset-0 overflow-hidden">
+        <img
+            src="/blog-list.png"
+            alt="Abstract background pattern"
+            class="h-full w-full object-cover"
+        />
+        <div class="absolute inset-0 bg-black/50"></div>
+    </div>
+
+    <div class="relative container mx-auto px-4 text-center">
+        <h1 class="text-4xl font-extrabold tracking-tight text-white drop-shadow-md sm:text-5xl">
+            The Knowledge Repository
+        </h1>
+        <p class="mt-6 max-w-2xl mx-auto text-lg text-grey-shade-95 drop-shadow">
+            Exploring code, architecture, and the art of building great software. Welcome to my digital playground.
+        </p>
+    </div>
+</section>
+
+<div class="container mx-auto px-4 py-16">
+    @if (posts().length > 0) {
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            @for (post of posts(); track post.slug) {
+                <gw-blog-post-card [post]="post"></gw-blog-post-card>
+            }
+        </div>
+    } @else {
+        <p class="text-center text-muted-foreground">Loading posts...</p>
+    }
+</div>

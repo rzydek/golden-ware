@@ -5,7 +5,7 @@ author: 'Dr. Emily Walker'
 publicationDate: '2023-10-15'
 category: 'Healthcare'
 readingTime: '10 Min'
-image: '/assets/images/blog/ai-healthcare-banner.jpg'
+image: '/architecture-banner.png'
 ---
 
 ### Introduction

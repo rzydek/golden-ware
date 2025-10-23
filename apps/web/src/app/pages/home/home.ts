@@ -1,15 +1,21 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CardComponent } from '@golden-ware/ui';
-import { ButtonComponent } from '@golden-ware/ui';
-import { IconComponent } from '@golden-ware/ui';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { BlogPostCardComponent, ButtonComponent } from '@golden-ware/ui';
+import { BlogService } from '../../services/blog.service';
+import { ArchitectureDiagramComponent } from './architecture-diagram/architecture-diagram';
 
 @Component({
     selector: 'app-home',
-    standalone: true,
-    imports: [CommonModule, CardComponent, ButtonComponent, IconComponent],
+    imports: [CommonModule, ArchitectureDiagramComponent, ButtonComponent, BlogPostCardComponent, RouterLink],
     templateUrl: './home.html',
     styleUrl: './home.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomeComponent {}
+export class HomeComponent {
+    private blogService = inject(BlogService);
+    private allPosts = toSignal(this.blogService.getPosts(), { initialValue: [] });
+
+    public latestPosts = computed(() => this.allPosts().slice(0, 3));
+}

@@ -1,23 +1,35 @@
-<gw-card>
-  <img [src]="post().imageUrl" alt="" class="rounded-lg mb-4 w-full h-48 object-cover">
-  <div class="flex justify-between items-center mb-2">
-    <gw-badge>{{ post().category }}</gw-badge>
-    <div class="flex items-center gap-4 text-sm text-brand-text-muted">
-      <span class="flex items-center gap-1"><gw-icon name="heart" class="w-4 h-4"></gw-icon>
-        {{ post().likes }}</span>
-      <span class="flex items-center gap-1"><gw-icon name="comment" class="w-4 h-4"></gw-icon>
-        {{ post().comments }}</span>
-    </div>
-  </div>
-  <h3 class="text-xl font-bold text-brand-text-light mb-3">{{ post().title }}</h3>
-  <div class="flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <gw-avatar [src]="post().author.avatarUrl" size="sm"></gw-avatar>
-      <span class="text-sm font-medium">{{ post().author.name }}</span>
-    </div>
-    <gw-button variant="link">
-      Read More
-      <gw-icon name="arrowRight" class="w-4 h-4 ml-1"></gw-icon>
-    </gw-button>
-  </div>
-</gw-card>
+@if (post(); as p) {
+    <a
+        [routerLink]="['/blog', p.slug]"
+        class="group flex flex-col overflow-hidden rounded-lg shadow-lg border border-border transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
+        [ngClass]="{
+          'bg-surface': surfaceLevel() === 'default',
+          'bg-background': surfaceLevel() === 'raised'
+        }"
+    >
+        <div class="aspect-video overflow-hidden relative">
+            <img [src]="p.image" [alt]="p.title" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/30"></div>
+        </div>
+
+        <div class="flex flex-1 flex-col p-6">
+            <div class="flex-1">
+                <div class="flex items-center justify-between text-sm">
+                    <gw-badge>{{ p.category }}</gw-badge>
+                    <p class="text-muted-foreground">{{ p.readingTime }}</p>
+                </div>
+                <h3 class="mt-4 text-xl font-semibold leading-tight text-foreground group-hover:text-accent transition-colors">
+                    {{ p.title }}
+                </h3>
+            </div>
+
+            <div class="mt-6 flex items-center gap-3 border-t border-border pt-4">
+                <gw-avatar size="sm"></gw-avatar>
+                <div>
+                    <p class="text-sm font-medium text-foreground">{{ p.author }}</p>
+                    <p class="text-sm text-muted-foreground">{{ p.publicationDate }}</p>
+                </div>
+            </div>
+        </div>
+    </a>
+}

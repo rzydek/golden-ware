@@ -1,73 +1,68 @@
-<section class="relative overflow-hidden text-center py-20 md:py-32">
-  <div class="container mx-auto px-4 relative z-10">
-    <p class="text-lg font-semibold text-accent mb-4">Your Journey to Tomorrow Begins Here</p>
-    <h1 class="text-4xl md:text-6xl font-extrabold text-foreground leading-tight mb-6">
-      Explore the Frontiers of <br /> Artificial Intelligence
-    </h1>
-    <p class="max-w-3xl mx-auto text-lg text-muted-foreground mb-12">
-      Welcome to the epicenter of AI innovation. FutureTech AI News is your passport to a world where machines
-      think, learn, and reshape the future.
-    </p>
-
-    <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-20">
-      <div class="text-center">
-        <p class="text-4xl font-bold text-foreground">300+</p>
-        <p class="text-muted-foreground">Resources available</p>
-      </div>
-      <div class="text-center">
-        <p class="text-4xl font-bold text-foreground">12k+</p>
-        <p class="text-muted-foreground">Total Downloads</p>
-      </div>
-      <div class="text-center">
-        <p class="text-4xl font-bold text-foreground">10k+</p>
-        <p class="text-muted-foreground">Active Users</p>
-      </div>
+<section class="relative text-center py-20 md:py-32">
+    <div class="absolute inset-0 overflow-hidden">
+        <img
+            src="/blog-list.png"
+            alt="Abstract background pattern"
+            class="h-full w-full object-cover"
+        />
+        <div class="absolute inset-0 bg-black/50"></div>
     </div>
-  </div>
+
+    <div class="relative container mx-auto px-4 text-center">
+        <h1 class="text-4xl font-extrabold tracking-tight text-white drop-shadow-md sm:text-5xl">
+            A Developer's Digital Playground.
+        </h1>
+        <p class="mt-6 max-w-2xl mx-auto text-lg text-grey-shade-95 drop-shadow">
+            This is my workshop for exploring modern web development, from performant Angular UIs to AI-powered backend
+            services. I build in public, and this is where I share the journey.
+        </p>
+    </div>
 </section>
 
-<section class="container mx-auto px-4 py-16">
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
-    <gw-card>
-      <div class="flex flex-col h-full text-center items-center">
-        <div class="text-accent mb-4">
-          <gw-icon name="arrowRight" class="h-10 w-10"></gw-icon>
+<section class="py-20">
+    <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+            <h2 class="text-3xl font-bold text-foreground">Built for Exploration</h2>
+            <p class="mt-4 text-lg text-muted-foreground">
+                This entire platform is an open book. It's built on a modern, full-stack TypeScript foundation to be as
+                fast and flexible as possible. No bloated CMS, no unnecessary databases—just clean code and content
+                living together in a single monorepo.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+                <span
+                    class="inline-flex items-center rounded-full bg-surface px-3 py-1 text-sm font-medium text-foreground ring-1 ring-inset ring-border">Angular</span>
+                <span
+                    class="inline-flex items-center rounded-full bg-surface px-3 py-1 text-sm font-medium text-foreground ring-1 ring-inset ring-border">NestJS</span>
+                <span
+                    class="inline-flex items-center rounded-full bg-surface px-3 py-1 text-sm font-medium text-foreground ring-1 ring-inset ring-border">Nx Monorepo</span>
+                <span
+                    class="inline-flex items-center rounded-full bg-surface px-3 py-1 text-sm font-medium text-foreground ring-1 ring-inset ring-border">Tailwind CSS</span>
+            </div>
         </div>
-        <h3 class="text-xl font-bold text-foreground mb-2">Latest News Updates</h3>
-        <p class="text-muted-foreground flex-grow mb-6">Over 1,000 articles published monthly</p>
-        <gw-button variant="icon" aria-label="Read latest news">
-          <gw-icon name="arrowRight" class="h-5 w-5"></gw-icon>
-        </gw-button>
-      </div>
-    </gw-card>
 
-    <gw-card>
-      <div class="flex flex-col h-full text-center items-center">
-        <div class="text-accent mb-4">
-          <gw-icon name="heart" class="h-10 w-10"></gw-icon>
-          x
-        </div>
-        <h3 class="text-xl font-bold text-foreground mb-2">Expert Contributors</h3>
-        <p class="text-muted-foreground flex-grow mb-6">50+ renowned AI experts on our team</p>
-        <gw-button variant="icon" aria-label="Meet the experts">
-          <gw-icon name="arrowRight" class="h-5 w-5"></gw-icon>
-        </gw-button>
-      </div>
-    </gw-card>
-
-    <gw-card>
-      <div class="flex flex-col h-full text-center items-center">
-        <div class="text-accent mb-4">
-          <gw-icon name="eye" class="h-10 w-10"></gw-icon>
-        </div>
-        <h3 class="text-xl font-bold text-foreground mb-2">Global Readership</h3>
-        <p class="text-muted-foreground flex-grow mb-6">2 million monthly readers</p>
-        <gw-button variant="icon" aria-label="View readership statistics">
-          <gw-icon name="arrowRight" class="h-5 w-5"></gw-icon>
-        </gw-button>
-      </div>
-    </gw-card>
-
-  </div>
+        <app-architecture-diagram />
+    </div>
 </section>
+
+<section class="bg-surface border-y border-border py-20">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold tracking-tight text-foreground">Latest Articles</h2>
+            <p class="mt-2 text-muted-foreground">My most recent thoughts, experiments, and findings.</p>
+        </div>
+        @if (latestPosts().length > 0) {
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                @for (post of latestPosts(); track post.slug) {
+                    <gw-blog-post-card [post]="post" surfaceLevel="raised"></gw-blog-post-card>
+                }
+            </div>
+            <div class="mt-12 text-center">
+                <gw-button variant="secondary" routerLink="/blog">
+                    View All Articles <span aria-hidden="true" class="ml-2">→</span>
+                </gw-button>
+            </div>
+        }
+    </div>
+</section>
+
