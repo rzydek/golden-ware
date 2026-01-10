@@ -18,8 +18,6 @@
             "@golden-ware/ai-tools": ["libs/ai-tools/src/index.ts"],
             "@golden-ware/analytics": ["libs/analytics/src/index.ts"],
             "@golden-ware/data-access": ["libs/data-access/src/index.ts"],
-            "@golden-ware/feature-blog": ["libs/feature-blog/src/index.ts"],
-            "@golden-ware/feature-projects": ["libs/feature-projects/src/index.ts"],
             "@golden-ware/models": ["libs/models/src/index.ts"],
             "@golden-ware/ui": ["libs/ui/src/index.ts"],
             "@golden-ware/utils": ["libs/utils/src/index.ts"]
