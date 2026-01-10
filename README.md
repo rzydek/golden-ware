@@ -1,10 +1,14 @@
 # GoldenWare
 
+This repository serves as a playground and a base codebase for a blog application. 
+
+> **Note:** The project is currently a work in progress and not fully implemented. It acts as a sandbox for experimentation, and I plan to expand functionality in the future.
+
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+✨ This workspace is powered by [Nx](https://nx.dev) ✨.
 
-Run `npx nx graph` to visually explore what got created. Now, let's get you up to speed!
+Run `npx nx graph` to visually explore the project structure.
 
 ## Run tasks
 
